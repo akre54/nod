@@ -111,20 +111,7 @@ export function trustBasis(
     source?: unknown;
     terms?: unknown;
   };
-  if (
-    terms !== undefined &&
-    (!Array.isArray(terms) ||
-      terms.some(
-        (term) =>
-          !term ||
-          typeof term !== 'object' ||
-          term.same !== true ||
-          typeof term.user !== 'string' ||
-          !term.user.trim() ||
-          typeof term.action !== 'string' ||
-          !term.action.trim(),
-      ))
-  )
+  if ([terms].flat().some((term) => (term as { same?: unknown } | null)?.same === false))
     return undefined;
   const cited =
     typeof source === 'string'
@@ -134,18 +121,13 @@ export function trustBasis(
         : because === 'schedule approval'
           ? 'scheduleApproval'
           : undefined;
-  if (
-    run !== true ||
-    !cited ||
-    (cited !== 'read' && cited !== 'scheduleApproval' && !Array.isArray(terms))
-  )
-    return undefined;
+  if (run !== true || !cited) return undefined;
   const name = words.action?.name ?? '';
   const args = words.action?.arguments ?? {};
   const command = args.command;
   const opens =
     opensContent(name) ||
-    ['NOD_sign_in', 'NOD_browser_session', 'NOD_vault_allow'].includes(name) ||
+    ['NOD_sign_in', 'NOD_vault_allow'].includes(name) ||
     (name === 'NOD_browser' &&
       (args.step === 'upload' ||
         (command &&
