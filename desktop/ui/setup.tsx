@@ -228,14 +228,14 @@ function ConnectionSetup() {
             <li>
               <strong>On this computer</strong>
               <span>
-                Nod runs in this app. Tasks run only while Nod is open and this computer is awake.
+                Nod runs in this app. Tasks run only while Nod is on and this computer is awake.
               </span>
             </li>
             <li>
               <strong>On a server</strong>
               <span>
-                Nod keeps running when this app is closed. Every device you connect shares the same
-                chats, files and connected apps.
+                Nod keeps running when this computer is off or asleep. Every device you connect
+                shares the same chats, files and connected apps.
               </span>
             </li>
           </ul>
