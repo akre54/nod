@@ -63,7 +63,9 @@ If an older build reported `copy_file_range failed: invalid argument`, install t
 
 ### The private computer does not finish booting
 
-On a Mac or Linux, if setup stops with "Nod's private computer did not finish booting" (`NOD_COMPUTER_BOOT_STALLED`), the computer started but its system did not answer within 3 minutes. Nod stops the computer and keeps its disk. Select **Try again**. If the same error returns, the computer's disk may be damaged, for example after the computer stopped while it was still running. [Report a bug](#report-a-bug-with-a-diagnostic-report) and include the startup log.
+On a Mac or Linux, if setup stops with "Nod's private computer did not finish booting" (`NOD_COMPUTER_BOOT_STALLED`), the computer started but its system did not answer within 3 minutes. Nod stops the computer and keeps its disk. Select **Try again**. If the same error returns, the computer's disk may be damaged, for example after the computer stopped while it was still running.
+
+To set up a new private computer, select **Reset private computer…** and confirm. This permanently deletes your workspace files, the tools Nod installed there and the browser profiles in Nod's browser, including the sites you signed in to. Your conversations, memory, settings and connected apps stay. Nod offers the reset only after your saved data has moved out of the private computer. If you want to keep the workspace files, [report a bug](#report-a-bug-with-a-diagnostic-report) with the startup log before you reset.
 
 ### Linux cannot save or unlock keys
 
